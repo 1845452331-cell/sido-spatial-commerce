@@ -14,7 +14,9 @@
   ·
   <a href="03_%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3%E4%B8%8E%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D/00_SIDO_%E8%AF%95%E5%BA%A6_BayHack%E5%AE%98%E6%96%B9%E8%B7%AF%E6%BC%94%E4%B8%8E%E8%AF%84%E5%A7%94%E6%8F%90%E4%BA%A4%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D.md"><strong>🏆 完整官方路演项目介绍</strong></a>
   ·
-  <a href="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_BayHack%E6%A6%82%E5%BF%B5%E5%A4%A7%E7%89%87_59s%E7%BB%88%E6%9E%81%E6%88%90%E7%89%87.mp4">🎬 59 秒概念大片</a>
+  <a href="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_BayHack%E6%A6%82%E5%BF%B5%E5%A4%A7%E7%89%87_59s%E7%BB%88%E6%9E%81%E6%88%90%E7%89%87.mp4">🎬 4K 概念大片 (65MB)</a>
+  ·
+  <a href="https://github.com/1845452331-cell/sido-spatial-commerce/releases/download/v1.0-bayhack/SIDO_._BayHack._4K._121MB.mp4">💿 4K 未压缩原画 (121MB)</a>
   ·
   <a href="03_%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3%E4%B8%8E%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D/02_SIDO_%E8%AF%95%E5%BA%A6_%E4%BA%A7%E5%93%81%E9%9C%80%E6%B1%82%E6%96%87%E6%A1%A3_PRD_%E6%AD%A3%E5%BC%8F%E7%89%88.md">📄 产品 PRD v3.0</a>
   ·
@@ -109,7 +111,7 @@
 ├── index.html                                                           # 苹果极简风在线展示页（GitHub Pages 云链接入口）
 ├── README.md                                                            # GitHub 首页项目总览（评委 60 秒速览）
 ├── 01_概念宣传片/
-│   ├── SIDO_试度_BayHack概念大片_59s终极成片.mp4                        # 59.67s 导演精剪终极版（720p · 三过桥 · 修正西斗读音 · 双语字幕）
+│   ├── SIDO_试度_BayHack概念大片_59s终极成片.mp4                        # 4K UHD (3840×2160 · 30fps · 65MB 通用 H.264；121MB 原画母带见 Releases)
 │   └── SIDO_试度_片尾落版高清静态帧.jpg                                 # 高清金色柔焦落版静帧（适合 PPT 封底）
 ├── 02_品牌与产品Logo/
 │   ├── SIDO_试度_官方主视觉横版Logo_暖白底.jpg                          # 官方定稿「双层透视空间面板」横版主视觉
