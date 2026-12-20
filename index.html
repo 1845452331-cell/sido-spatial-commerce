@@ -474,10 +474,96 @@
       background: rgba(20, 21, 24, 0.02);
     }
     tr:last-child td { border-bottom: none; }
+    th.col-sido {
+      background: #d7f2e5;
+      color: #0c6242;
+      border-left: 2px solid rgba(25, 169, 116, 0.38);
+    }
     td.highlight {
-      background: rgba(25, 169, 116, 0.055);
+      background: #e9f8f1;
       color: var(--ink);
       font-weight: 500;
+      border-left: 2px solid rgba(25, 169, 116, 0.38);
+    }
+    tr.row-hardware td {
+      background: #fdf3dc;
+    }
+    tr.row-hardware td:first-child {
+      color: #8c4f00;
+      border-left: 3px solid #d97706;
+    }
+    tr.row-hardware td.highlight {
+      background: #cdeedf;
+      color: #0a4d34;
+      font-weight: 600;
+      border-left: 2px solid #19a974;
+    }
+
+    /* Expanded Roadmap Cards (P1 & P2) */
+    .roadmap-grid {
+      gap: 24px;
+    }
+    .roadmap-card {
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .roadmap-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+    .roadmap-points {
+      list-style: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .roadmap-points li::before {
+      content: "•";
+      color: var(--emerald);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* Mobile Showcase inside Q2 */
+    .mobile-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .mobile-tile {
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .mobile-tile-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0c6242;
+      background: #dff5eb;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .mobile-tile h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .mobile-tile span {
+      display: block;
+      font-size: 13.2px;
+      color: var(--muted);
+      line-height: 1.55;
     }
 
     /* Judge Q&A Accordion */
@@ -652,7 +738,8 @@
 
     @media (max-width: 860px) {
       .hero-metrics { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-2, .download-list { grid-template-columns: 1fr; }
+      .grid-3, .grid-2, .download-list, .mobile-showcase-grid { grid-template-columns: 1fr; }
+      .roadmap-card { padding: 26px 24px; }
       .nav-links { display: none; }
       section { padding: 52px 0; }
       .lb-nav { width: 36px; height: 36px; font-size: 16px; }
@@ -749,7 +836,7 @@
           <h3>效率极高，但维度断层</h3>
           <p>服装退货率高达 30%–50%，大件家具家电频发“塞得进却开不了门”，高客单数码汽车与跨境好物决策链冗长。</p>
         </div>
-        <div class="card card-dark">
+        <div class="card">
           <div class="card-num">ERA 3.0 · 空间里试（SIDO）</div>
           <h3>1:1 真实原位试物与共逛</h3>
           <p>打破 2D 屏幕边界，让衣服、家具、数码、座驾与全球跨境好物直接以 1:1 物理尺度落入你的真实生活空间。</p>
@@ -889,14 +976,14 @@
           <p><strong>后层白色细线框</strong>代表被压缩在手机里的传统 2D 平面商品卡片；<strong>前层实心白色面板</strong>沿透视轴跃然弹出，象征商品跨越二维边界、以 1:1 真实实体进入你的生活空间。</p>
         </div>
 
-        <div class="card card-dark">
+        <div class="card">
           <div class="card-num">NAMING ARCHITECTURE · 命名释义</div>
           <h3>SIDO（/ˈsiːdoʊ/ · 西斗）× 试度（si3 dou6）</h3>
           <p style="margin-bottom: 18px;">中文「试度」一字双关，英文 <strong>SIDO</strong> 直接音译自粤语读音，同时在英文语境下天然暗合 <strong>See + Do</strong>（看见真实，再做决定）。</p>
-          <ul style="list-style: none; display: grid; gap: 14px; font-size: 14.5px;">
-            <li><strong style="color:#fff;">① 试（si3）· 亲身实测</strong><br/>拒绝精修模特图与平面脑补，先试穿、试摆、试握、试坐，再下单。</li>
-            <li><strong style="color:#fff;">② 度（dou6）· 粤语「呢度 / 屋企度」</strong><br/>就在你家里原地体验万物，不用奔赴商场排长队。</li>
-            <li><strong style="color:#fff;">③ 度（dou6）· 1:1 物理尺度与量身合度</strong><br/>严格厘米级空间锚定，红光放不下、绿光刚刚好，终结大件买错翻车。</li>
+          <ul style="list-style: none; display: grid; gap: 14px; font-size: 14.5px; color: var(--muted);">
+            <li><strong style="color:var(--ink);">① 试（si3）· 亲身实测</strong><br/>拒绝精修模特图与平面脑补，先试穿、试摆、试握、试坐，再下单。</li>
+            <li><strong style="color:var(--ink);">② 度（dou6）· 粤语「呢度 / 屋企度」</strong><br/>就在你家里原地体验万物，不用奔赴商场排长队。</li>
+            <li><strong style="color:var(--ink);">③ 度（dou6）· 1:1 物理尺度与量身合度</strong><br/>严格厘米级空间锚定，红光放不下、绿光刚刚好，终结大件买错翻车。</li>
           </ul>
         </div>
       </div>
@@ -908,7 +995,7 @@
           <p>对标 Apple visionOS 留白哲学：95% 视野留给真实阳光与生活空间，仅在需要时由边缘丝滑滑出极简磨砂玻璃面板。</p>
         </div>
         <div class="card" style="padding: 20px;">
-          <img class="visual-thumb" loading="lazy" src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E6%9A%96%E7%99%BD%E5%BA%95%E5%AE%98%E6%96%B9%E6%A0%87%E8%AF%AD%E5%B1%95%E7%A4%BA%E5%8D%A1.png" alt="SIDO 官方宣发标语展板" />
+          <img class="visual-thumb" loading="lazy" src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%87%91%E8%89%B2%E6%9F%94%E7%84%A6%E5%93%81%E7%89%8C%E4%B8%BB%E8%A7%86%E8%A7%89%E5%8D%A1.jpg" alt="SIDO 官方金色柔焦品牌主视觉卡" />
           <h3>全球通用消费级品牌张力</h3>
           <p>中英双语一致克制优雅：<em>Try the world, before you own it.</em> / 先试遍世界，再拥有它。</p>
         </div>
@@ -932,7 +1019,7 @@
               <th style="width: 18%;">对比维度</th>
               <th style="width: 26%;">2D AI 试衣（淘宝 / 小红书等）</th>
               <th style="width: 25%;">传统纯 VR 虚拟商城</th>
-              <th style="width: 31%;">SIDO · 试度（MR 真实空间试物层）</th>
+              <th class="col-sido" style="width: 31%;">SIDO · 试度（MR 真实空间试物层）</th>
             </tr>
           </thead>
           <tbody>
@@ -948,31 +1035,40 @@
               <td>把线下逛货架的低效原样搬进头显，操作繁琐易眩晕。</td>
               <td class="highlight">全品类真实生活动作闭环：破屏拽物、红绿测距、拉门净空、上手赏数码、穿门入舱、异地同逛。</td>
             </tr>
-            <tr>
+            <tr class="row-hardware">
               <td><strong>硬件门槛破局</strong></td>
               <td>门槛低，但无法解决大件、高客单与跨境消费的空间信任。</td>
               <td>强推 C 端用户买数千元头显在家逛超市，冷启动不成立。</td>
-              <td class="highlight">B2B2C 门店体验增效层先造血：1 台 3000 元级头显即可将 50㎡ 门店扩展为无限 SKU 展厅。</td>
+              <td class="highlight">手机端零门槛轻量入口（AR 实景试摆、3D 展台、好友同逛）直达大众；同步衔接 B2B2C 门店头显体验层，跨端无缝接力。</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-num">P0 · BAYHACK 冲刺版（已完成）</div>
-          <h3>概念大片 + 海报体系 + MR 原型</h3>
-          <p>59 秒概念大片 + 14 张双尺寸路演视觉海报 + Unity URP / Meta XR SDK 原型，完成「2D 破屏拽出 3D → 1:1 空间试摆 → 拖入购物车」核心闭环。</p>
+      <div class="grid-2 roadmap-grid">
+        <div class="card roadmap-card">
+          <div>
+            <div class="card-num">P1 · B2B2C 商业化首版</div>
+            <h3>门店导购伴侣 + 好友同逛 Beta</h3>
+            <p>优先切入大湾区集合买手店、家具家居馆与新能源汽车城市展厅，结合手机端轻量入口与门店头显体验层实现商业闭环。</p>
+          </div>
+          <ul class="roadmap-points">
+            <li>导购手机伴侣端：WebSocket 实时协同换款、扫码带走试摆与尺寸报告</li>
+            <li>商家极速上架管线：基于 Image-to-3D 低成本转换现有电商详情页商品</li>
+            <li>异地好友空间同逛 Beta：多端同步同一 1:1 实体商品与低延迟语音讨论</li>
+          </ul>
         </div>
-        <div class="card">
-          <div class="card-num">P1 · B2B2C 商业化首版</div>
-          <h3>门店导购伴侣 + 好友同逛 Beta</h3>
-          <p>切入大湾区集合买手店、家具家居馆与新能源汽车城市展厅；上线导购 WebSocket 协同换款、Image-to-3D 极速上架与异地好友空间同逛。</p>
-        </div>
-        <div class="card">
-          <div class="card-num">P2 · 跨境与空间商业生态层</div>
-          <h3>大湾区跨境通道 + 跨终端普及</h3>
-          <p>开放主流电商网页空间化插件、端侧 Scene Mesh 精细物理遮挡，链接跨境品牌出海，并无缝承接 Apple visionOS 与轻量化消费级 MR 眼镜。</p>
+        <div class="card roadmap-card">
+          <div>
+            <div class="card-num">P2 · 跨境与空间商业生态层</div>
+            <h3>大湾区跨境通道 + 跨终端普及</h3>
+            <p>打破地域与硬件边界，开放主流电商网页空间化能力，成长为全终端通用的「先试度、再下单」消费决策基础设施。</p>
+          </div>
+          <ul class="roadmap-points">
+            <li>大湾区跨境空间选品通道：赋能优质品牌高质量出海与全球好物低退货直购</li>
+            <li>端侧实时 Scene Mesh 精细物理遮挡与动态人体体型贴合算法</li>
+            <li>全终端无缝承接：贯通 iOS / Android 手机端、Apple visionOS 与轻量化 MR 眼镜</li>
+          </ul>
         </div>
       </div>
 
@@ -981,9 +1077,26 @@
           <summary>Q1：淘宝 / 小红书接个 2D AI 试衣就能换装，你们的不可替代性在哪？</summary>
           <p>2D AI 试衣本质是“平面 P 图幻觉”——它会自动把不合身的码数修成看似合身，且完全无法解决沙发/冰箱等大家电、精密数码、座舱与异地好友同逛的真实物理验证。SIDO 的壁垒在于 <strong>1:1 真实物理空间锚定 + 真实生活动作验证</strong>，这是二维平面永远给不了的确定性。</p>
         </details>
-        <details class="qa-item">
+        <details class="qa-item" open>
           <summary>Q2：普通消费者不会为了买东西专门买几千块的 Quest 3，硬件冷启动怎么破？</summary>
-          <p>我们绝不强推 C 端用户为网购买头显。冷启动走 <strong>B2B2C 门店体验增效层</strong>：优先切入大湾区高租金的买手店、家居体验馆、新能源汽车商超展厅与跨境免税空间——1 台 3000 元级头显 + 导购手机伴侣端即可把 50㎡ 门店扩展为无限 SKU 展厅，直接帮商家降租金、降退货；待轻量化 MR 眼镜普及后自然承接 C 端入口。</p>
+          <p><strong>不用先买头显，随身手机就能零门槛用 SIDO。</strong>我们为 iOS / Android 与移动端网页打造了轻量级空间购物入口，让手机负责随时随地轻试、分享与种草，头显负责 1:1 沉浸式深度实测——真正做到<strong>「换了设备，接着挑」</strong>：</p>
+          <div class="mobile-showcase-grid">
+            <div class="mobile-tile">
+              <span class="mobile-tile-tag">手机端展示 01</span>
+              <h4>手机 AR 实景试摆 &amp; 3D 展台</h4>
+              <span>打开手机摄像头即可在自家客厅、厨房 1:1 AR 实景试摆家具与家电，支持单指旋转、双指缩放细赏旗舰数码与车型 3D 细节。</span>
+            </div>
+            <div class="mobile-tile">
+              <span class="mobile-tile-tag">手机端展示 02</span>
+              <h4>移动端轻试衣 &amp; 好友同逛</h4>
+              <span>竖屏拱镜试衣间随手切款比色，支持把看中的外套、家电实时分享给异地好友同步讨论，碎片时间也能一起逛。</span>
+            </div>
+            <div class="mobile-tile">
+              <span class="mobile-tile-tag">手机端展示 03</span>
+              <h4>跨端接力 &amp; 附近门店约试</h4>
+              <span>手机收藏的待试清单与购物车实时同步至头显；想摸实物面料或深度试驾，一键查附近合作门店预约到店备货。</span>
+            </div>
+          </div>
         </details>
         <details class="qa-item">
           <summary>Q3：海量商品的 3D 模型资产从哪来？商家制作成本高不高？</summary>
