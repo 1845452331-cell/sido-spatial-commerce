@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIDO · 试度 — Try the world, before you own it.</title>
+  <meta name="description" content="SIDO · 试度（BayHack）：打破 2D 屏幕边界的 1:1 真实空间原位试物与混合现实购物体验。先试遍世界，再拥有它。" />
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-dark: #101114;
+      --ink: #141518;
+      --muted: #5d6068;
+      --hairline: rgba(20, 21, 24, 0.09);
+      --accent: #141518;
+      --emerald: #19a974;
+      --radius: 24px;
+      --shadow: 0 24px 60px rgba(16, 17, 20, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glass Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: rgba(246, 245, 241, 0.82);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .nav-brand img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-pill {
+      background: var(--ink);
+      color: #fff !important;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .nav-pill:hover { opacity: 0.88; }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(20, 21, 24, 0.05);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+    .hero-logo {
+      max-width: 340px;
+      width: 72%;
+      height: auto;
+      margin: 0 auto 22px;
+      display: block;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .hero .subtitle {
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(20, 21, 24, 0.18);
+    }
+    .btn-primary:hover { transform: translateY(-1px); background: #26282e; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+    .btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); }
+
+    /* Film Player Card */
+    .film-frame {
+      background: #0d0e11;
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 36px 90px rgba(16, 17, 20, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .film-frame video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      display: block;
+      background: #000;
+    }
+    .film-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 10px 4px;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+    .film-meta a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .film-meta a:hover { text-decoration: underline; }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+    .section-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 30px;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--shadow);
+    }
+    .card-dark {
+      background: var(--surface-dark);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-dark p, .card-dark li { color: rgba(255, 255, 255, 0.72); }
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .card-dark .card-num { color: rgba(255, 255, 255, 0.5); }
+    .card h3 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    /* Brand & Logo Showcase */
+    .logo-stage {
+      border-radius: 20px;
+      padding: 46px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      margin-bottom: 20px;
+      transition: background 0.35s ease;
+      position: relative;
+    }
+    .logo-stage.light { background: #f4f3ee; border: 1px solid var(--hairline); }
+    .logo-stage.dark { background: #101114; border: 1px solid rgba(255,255,255,0.08); }
+    .logo-stage img {
+      max-width: 340px;
+      width: 82%;
+      height: auto;
+      display: block;
+    }
+    .toggle-bar {
+      display: inline-flex;
+      background: rgba(20, 21, 24, 0.06);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .visual-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 16px;
+      border: 1px solid var(--hairline);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--hairline);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    th, td {
+      padding: 18px 22px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14.5px;
+      vertical-align: top;
+    }
+    th {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(20, 21, 24, 0.02);
+    }
+    tr:last-child td { border-bottom: none; }
+    td.highlight {
+      background: rgba(25, 169, 116, 0.05);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Downloads */
+    .download-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .dl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .dl-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(16, 17, 20, 0.08);
+    }
+    .dl-title { font-size: 15px; font-weight: 600; display: block; }
+    .dl-sub { font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .dl-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(20, 21, 24, 0.06);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 40px 0 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .download-list { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <img src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E9%BB%91Logo_%E6%B5%85%E8%89%B2PPT%E4%B8%93%E7%94%A8.png" alt="SIDO · 试度" />
+      </a>
+      <div class="nav-links">
+        <a href="#film">概念宣传片</a>
+        <a href="#brand">品牌与 Logo</a>
+        <a href="#scenes">三大场景</a>
+        <a href="#prd">产品 PRD</a>
+        <a href="#downloads" class="nav-pill">素材下载</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero & 59s Showcase Film -->
+  <header class="hero" id="film">
+    <div class="container">
+      <div class="eyebrow"><span class="dot"></span>BayHack 大湾区黑客松 · 空间计算消费项目</div>
+      <img class="hero-logo" src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E9%BB%91Logo_%E6%B5%85%E8%89%B2PPT%E4%B8%93%E7%94%A8.png" alt="SIDO · 试度 Logo" />
+      <h1>Try the world, before you own it.</h1>
+      <p class="subtitle">先试遍世界，再拥有它。用混合现实彩色透视打破 2D 屏幕边界，让衣服、家电、数码与座驾以 1:1 真实物理尺度破屏走进你家。</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#player">▶ 观看 59 秒概念大片</a>
+        <a class="btn btn-secondary" href="#prd">查看完整产品 PRD</a>
+        <a class="btn btn-secondary" href="https://github.com/1845452331-cell/sido-spatial-commerce" target="_blank" rel="noopener">GitHub 开源仓库 ↗</a>
+      </div>
+
+      <div class="film-frame" id="player">
+        <video controls playsinline preload="metadata" poster="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_%E7%89%87%E5%B0%BE%E8%90%BD%E7%89%88%E9%AB%98%E6%B8%85%E9%9D%99%E6%80%81%E5%B8%A7.jpg">
+          <source src="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_BayHack%E6%A6%82%E5%BF%B5%E5%A4%A7%E7%89%87_59s%E7%BB%88%E6%9E%81%E6%88%90%E7%89%87.mp4" type="video/mp4" />
+          你的浏览器暂不支持 HTML5 视频播放，请点击右下角直接下载 MP4。
+        </video>
+        <div class="film-meta">
+          <span>SIDO · 试度 官方概念宣传片（59s 导演精剪终极版 · 双语字幕 · 720p）</span>
+          <a href="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_BayHack%E6%A6%82%E5%BF%B5%E5%A4%A7%E7%89%87_59s%E7%BB%88%E6%9E%81%E6%88%90%E7%89%87.mp4" download>↓ 下载原片 MP4</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Brand & Logo Philosophy -->
+  <section id="brand">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Brand Identity &amp; Philosophy</div>
+        <h2>源于大湾区粤语「试度」，面向全球的极简空间标识</h2>
+        <p>放弃烂大街的 XR/元宇宙套词，将大湾区地道生活语言反译为国际 4 字母品牌名，并与核心交互视觉完全同构。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="toggle-bar">
+            <button class="toggle-btn active" onclick="setLogoTheme('light', this)">暖白底主视觉</button>
+            <button class="toggle-btn" onclick="setLogoTheme('dark', this)">深色大屏模式</button>
+          </div>
+          <div id="logoStage" class="logo-stage light">
+            <img id="logoStageImg" src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E9%BB%91Logo_%E6%B5%85%E8%89%B2PPT%E4%B8%93%E7%94%A8.png" alt="SIDO · 试度 Logo 展示" />
+          </div>
+          <h3>双层透视空间面板 · 破屏而出</h3>
+          <p><strong>后层白色细线框</strong>代表被压缩在手机里的传统 2D 平面商品卡片；<strong>前层实心白色面板</strong>沿透视轴跃然弹出，象征商品跨越二维边界、以 1:1 真实实体进入你的生活空间——与软件「2D → 3D 破屏拽出」核心交互 100% 同构。</p>
+        </div>
+
+        <div class="card card-dark">
+          <div class="card-num">NAMING ARCHITECTURE · 命名释义</div>
+          <h3>SIDO（/ˈsiːdoʊ/ · 西斗）× 试度（si3 dou6）</h3>
+          <p style="margin-bottom: 18px;">中文「试度」一字双关，英文 <strong>SIDO</strong> 直接音译自粤语读音，同时在英文语境下天然暗合 <strong>See + Do</strong>（看见真实，再做决定）。</p>
+          <ul style="list-style: none; display: grid; gap: 14px; font-size: 14.5px;">
+            <li><strong style="color:#fff;">① 试（si3）· 亲身实测</strong><br/>拒绝精修模特图与平面脑补，先试穿、试摆、试握、试坐，再下单。</li>
+            <li><strong style="color:#fff;">② 度（dou6）· 粤语「呢度 / 屋企度」</strong><br/>就在你家里原地体验万物，不用奔赴商场排长队。</li>
+            <li><strong style="color:#fff;">③ 度（dou6）· 1:1 物理尺度与量身合度</strong><br/>严格厘米级空间锚定，红光放不下、绿光刚刚好，终结大件买错翻车。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="card" style="padding: 20px;">
+          <img class="visual-thumb" src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E6%B3%95%E5%BC%8F%E5%8D%A7%E5%AE%A4%E5%AE%9E%E6%99%AF%E5%A4%B4%E6%98%BE%E5%90%AF%E5%8A%A8%E5%9B%BE.jpg" alt="头显第一视角实景启动界面" />
+          <h3>Zero-UI 第一视角空间唤醒</h3>
+          <p>对标 Apple visionOS 留白哲学：95% 视野留给真实阳光与生活空间，仅在需要时由边缘丝滑滑出极简磨砂玻璃面板。</p>
+        </div>
+        <div class="card" style="padding: 20px;">
+          <img class="visual-thumb" src="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E6%9A%96%E7%99%BD%E5%BA%95%E5%AE%98%E6%96%B9%E6%A0%87%E8%AF%AD%E5%B1%95%E7%A4%BA%E5%8D%A1.png" alt="SIDO 官方宣发标语展板" />
+          <h3>全球通用消费级品牌张力</h3>
+          <p>中英双语一致克制优雅：<em>Try the world, before you own it.</em> / 先试遍世界，再拥有它。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Core Scenes -->
+  <section id="scenes" style="padding-top: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Three Moments in One Day · 三大核心场景</div>
+        <h2>从早到晚，覆盖全品类高痛点空间决策</h2>
+        <p>光线随一天的时间自然流转，三位主角串联服装、大家电、数码与座驾三大核心场景。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">ACT 01 · MORNING · 卧室试衣</div>
+          <h3>液态光学试穿 · 秒级连换高定</h3>
+          <p>无遮挡眼部视角点开 SIDO，将 2D 选品栏里的酒红开衫拖向法式落地镜，触发极轻暖白液态光涟漪自肩垂坠上身；秒级快切米色风衣与藏青西装，右滑翡翠微光锁定下单。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ACT 02 · NOON · 现代厨房</div>
+          <h3>红绿磨砂防碰 · 拉门实测净空</h3>
+          <p>左滑捏出 22cm 深钛灰四门微缩冰箱朝空卡口膨胀为 1:1 磨砂体：靠中岛过近微红提醒、卡口吻合转翡翠绿凝实落地；亲手拉开冰箱门验证过道净空零磕碰。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ACT 03 · SUNSET · 高层客厅</div>
+          <h3>掌心把玩数码 · 客厅落车穿舱</h3>
+          <p>沙发戴镜捏出 1:1 钛金属手机掌心 360° 翻转细赏；右挥切至汽车官网将 1:1 墨绿跑车滑落客厅地板，点门穿梭坐进干邑棕真皮驾驶舱（窗外仍见自家客厅夕阳），轻抚方向盘。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRD Highlights & Moat -->
+  <section id="prd" style="padding-top: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Product Requirements Document · 核心壁垒与路线</div>
+        <h2>为什么 2D AI 换装与传统 VR 商城都无法替代 SIDO？</h2>
+        <p>核心护城河不在“生成好看的图片”，而在 1:1 物理尺度的诚实验证与 B2B2C 门店增效落地路径。</p>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">对比维度</th>
+              <th style="width: 26%;">2D AI 试衣（淘宝 / 小红书等）</th>
+              <th style="width: 25%;">传统纯 VR 虚拟商城</th>
+              <th style="width: 31%;">SIDO · 试度（MR 真实空间试物层）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>尺度真实度</strong></td>
+              <td>平面 P 图幻觉：自动把不合身的码数修成“看似合身”，缺乏真实厘米尺度。</td>
+              <td>封闭虚拟空间脱离真实家居，看不出商品放自己家搭不搭。</td>
+              <td class="highlight">1:1 真实物理彩色透视：直接锚定真实身体、墙体、橱柜与自然光影，合不合适一眼看穿。</td>
+            </tr>
+            <tr>
+              <td><strong>物理交互深度</strong></td>
+              <td>仅限静态图片，无法测“冰箱开门撞不撞中岛”“手机握感”“驾驶舱视野”。</td>
+              <td>把线下逛货架的低效原样搬进头显，操作繁琐易眩晕。</td>
+              <td class="highlight">真实生活动作闭环：液态光学上身、磨砂红绿测距、亲手拉门实测、掌心转真机、穿门入车舱。</td>
+            </tr>
+            <tr>
+              <td><strong>硬件门槛破局</strong></td>
+              <td>门槛低，但无法解决大件与高客单消费的终极空间信任。</td>
+              <td>强推 C 端用户买数千元头显在家逛超市，冷启动不成立。</td>
+              <td class="highlight">C 端空间入口 + B2B2C 门店体验层：1 台 3000 元级头显即可替代高昂试衣间与汽车展厅占地坪效。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">P0 · BAYHACK 冲刺版</div>
+          <h3>概念大片 + Quest 3 交互原型</h3>
+          <p>59 秒苹果发布会级概念大片打透愿景，配合 Unity + Meta XR SDK 原型，让评委 30 秒亲手完成「2D 破屏拽出 3D → 空间试摆 → 拖入购物车」。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">P1 · B2B2C 商业化首版</div>
+          <h3>门店导购伴侣端 + 定制套件</h3>
+          <p>优先切入大湾区集合买手店、家居体验馆与新能源汽车展厅，通过手机 WebSocket 协同换款与扫码带走尺寸报告，大幅提升门店坪效。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">P2 · 空间商业生态层</div>
+          <h3>全网空间浏览器 + 跨终端</h3>
+          <p>提供主流电商网页一键空间化插件与实时 Scene Mesh 遮挡算法，随轻量化 MR 眼镜与 visionOS 普及成为通用消费决策入口。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Downloads -->
+  <section id="downloads" style="padding-top: 24px;">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Project Package · 全部项目交付资产</div>
+        <h2>一键查看与下载全套路演素材</h2>
+        <p>所有宣传片、透明底 Logo、品牌释义与完整 PRD 文档均已开源托管在本仓库，支持直接下载用于 PPT 与项目申报。</p>
+      </div>
+
+      <div class="download-list">
+        <a class="dl-item" href="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_BayHack%E6%A6%82%E5%BF%B5%E5%A4%A7%E7%89%87_59s%E7%BB%88%E6%9E%81%E6%88%90%E7%89%87.mp4" download>
+          <div>
+            <span class="dl-title">SIDO · 试度 59 秒概念宣传片（终极成片）</span>
+            <span class="dl-sub">720p H.264 · 三段电影过桥 · 修正西斗读音 · 双语字幕 · 侧链混音</span>
+          </div>
+          <span class="dl-badge">MP4</span>
+        </a>
+
+        <a class="dl-item" href="01_%E6%A6%82%E5%BF%B5%E5%AE%A3%E4%BC%A0%E7%89%87/SIDO_%E8%AF%95%E5%BA%A6_%E7%89%87%E5%B0%BE%E8%90%BD%E7%89%88%E9%AB%98%E6%B8%85%E9%9D%99%E6%80%81%E5%B8%A7.jpg" download>
+          <div>
+            <span class="dl-title">片尾金色柔焦落版高清静帧</span>
+            <span class="dl-sub">1280×720 · 适合直接做 PPT 封面 / 封底</span>
+          </div>
+          <span class="dl-badge">JPG</span>
+        </a>
+
+        <a class="dl-item" href="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E9%BB%91Logo_%E6%B5%85%E8%89%B2PPT%E4%B8%93%E7%94%A8.png" download>
+          <div>
+            <span class="dl-title">纯黑透明底 Logo（浅色 / 白底 PPT 专用）</span>
+            <span class="dl-sub">2x 高清 Alpha 透明 PNG · 零白边直贴</span>
+          </div>
+          <span class="dl-badge">PNG</span>
+        </a>
+
+        <a class="dl-item" href="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E7%99%BDLogo_%E6%B7%B1%E8%89%B2PPT%E4%B8%93%E7%94%A8.png" download>
+          <div>
+            <span class="dl-title">纯白透明底 Logo（深色 / 照片 PPT 专用）</span>
+            <span class="dl-sub">2x 高清 Alpha 透明 PNG · 零锯齿</span>
+          </div>
+          <span class="dl-badge">PNG</span>
+        </a>
+
+        <a class="dl-item" href="02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_1080p%E7%BA%AF%E7%99%BD%E9%80%8F%E6%98%8E%E5%AE%8C%E6%95%B4%E8%90%BD%E7%89%88_%E5%90%AB%E4%B8%AD%E8%8B%B1Slogan.png" download>
+          <div>
+            <span class="dl-title">1080p 纯白透明完整落版图（含中英 Slogan）</span>
+            <span class="dl-sub">1920×1080 · 剪辑视频结尾直接叠加</span>
+          </div>
+          <span class="dl-badge">PNG</span>
+        </a>
+
+        <a class="dl-item" href="https://github.com/1845452331-cell/sido-spatial-commerce/blob/main/03_%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3%E4%B8%8E%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D/01_SIDO_%E8%AF%95%E5%BA%A6_%E5%93%81%E7%89%8C%E5%91%BD%E5%90%8D%E4%B8%8ELogo%E7%90%86%E5%BF%B5%E9%87%8A%E4%B9%89_%E4%BC%98%E5%8C%96%E7%89%88.md" target="_blank" rel="noopener">
+          <div>
+            <span class="dl-title">品牌命名与 Logo 理念释义（优化版）</span>
+            <span class="dl-sub">大湾区粤语「试度」× See + Do × 双层空间面板</span>
+          </div>
+          <span class="dl-badge">MD</span>
+        </a>
+
+        <a class="dl-item" href="https://github.com/1845452331-cell/sido-spatial-commerce/blob/main/03_%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3%E4%B8%8E%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D/02_SIDO_%E8%AF%95%E5%BA%A6_%E4%BA%A7%E5%93%81%E9%9C%80%E6%B1%82%E6%96%87%E6%A1%A3_PRD_%E6%AD%A3%E5%BC%8F%E7%89%88.md" target="_blank" rel="noopener">
+          <div>
+            <span class="dl-title">SIDO · 试度 产品需求文档（PRD v3.0 正式版）</span>
+            <span class="dl-sub">完整痛点、架构、设计铁律、三大场景与 P0-P2 规划</span>
+          </div>
+          <span class="dl-badge">MD</span>
+        </a>
+
+        <a class="dl-item" href="https://github.com/1845452331-cell/sido-spatial-commerce/blob/main/03_%E4%BA%A7%E5%93%81%E6%96%87%E6%A1%A3%E4%B8%8E%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D/03_SIDO_%E8%AF%95%E5%BA%A6_BayHack%E8%B7%AF%E6%BC%94%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D%E9%80%9F%E6%9F%A5%E5%8D%A1.md" target="_blank" rel="noopener">
+          <div>
+            <span class="dl-title">BayHack 路演项目介绍速查卡</span>
+            <span class="dl-sub">30 秒电梯演讲 · 6 页 PPT 大纲 · 评委高频 Q&amp;A</span>
+          </div>
+          <span class="dl-badge">MD</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>SIDO · 试度</strong> — Try the world, before you own it. · BayHack Greater Bay Area Hackathon</p>
+    </div>
+  </footer>
+
+  <script>
+    function setLogoTheme(mode, btn) {
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const stage = document.getElementById('logoStage');
+      const img = document.getElementById('logoStageImg');
+      if (mode === 'dark') {
+        stage.className = 'logo-stage dark';
+        img.src = '02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E7%99%BDLogo_%E6%B7%B1%E8%89%B2PPT%E4%B8%93%E7%94%A8.png';
+      } else {
+        stage.className = 'logo-stage light';
+        img.src = '02_%E5%93%81%E7%89%8C%E4%B8%8E%E4%BA%A7%E5%93%81Logo/SIDO_%E8%AF%95%E5%BA%A6_%E9%80%8F%E6%98%8E%E5%BA%95%E7%BA%AF%E9%BB%91Logo_%E6%B5%85%E8%89%B2PPT%E4%B8%93%E7%94%A8.png';
+      }
+    }
+  </script>
+</body>
+</html>
